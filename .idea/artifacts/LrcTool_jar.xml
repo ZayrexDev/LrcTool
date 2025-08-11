@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="LrcTool:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/LrcTool_jar</output-path>
+    <root id="archive" name="LrcTool.jar">
+      <element id="module-output" name="LrcTool" />
+    </root>
+  </artifact>
+</component>

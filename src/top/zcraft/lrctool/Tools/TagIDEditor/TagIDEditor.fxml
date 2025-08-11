@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.effect.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.*?>
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--suppress ALL -->
+
+<VBox prefHeight="446.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="top.zcraft.lrctool.Tools.TagIDEditor.TagIDEditor">
+   <children>
+      <Label fx:id="IDTE_title" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="标识标签编辑">
+         <font>
+            <Font name="Microsoft YaHei" size="31.0" />
+         </font>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+      </Label>
+      <Label fx:id="IDTE_info" text="编辑歌词的标识标签。">
+         <font>
+            <Font size="16.0" />
+         </font>
+         <padding>
+            <Insets left="15.0" />
+         </padding>
+      </Label>
+      <Separator fx:id="IDTE_separator" prefWidth="200.0">
+         <VBox.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </VBox.margin>
+      </Separator>
+      <VBox fx:id="IDTE_content" prefHeight="390.0" prefWidth="560.0" VBox.vgrow="ALWAYS">
+         <children>
+            <HBox>
+               <children>
+                  <Label prefHeight="29.0" prefWidth="64.0" text="歌词文件:" />
+                  <TextField fx:id="IDTE_pathTF" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="414.0">
+                     <HBox.margin>
+                        <Insets left="10.0" right="10.0" />
+                     </HBox.margin>
+                  </TextField>
+                  <Button fx:id="IDTE_browseBtn" mnemonicParsing="false" onAction="#IDTE_browseBtnOnAction" text="选择" />
+               </children>
+            </HBox>
+            <TitledPane text="编辑" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox fx:id="IDTE_detailPane" disable="true" prefHeight="167.0" prefWidth="558.0" spacing="5.0">
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label prefHeight="29.0" prefWidth="82.0" text="歌手名(ar):" />
+                              <TextField fx:id="IDTE_ar" maxWidth="1.7976931348623157E308" prefHeight="30.0" HBox.hgrow="ALWAYS">
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label prefHeight="29.0" prefWidth="82.0" text="歌曲名(ti):" />
+                              <TextField fx:id="IDTE_ti" maxWidth="1.7976931348623157E308" prefHeight="30.0" HBox.hgrow="ALWAYS">
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label prefHeight="29.0" prefWidth="82.0" text="专辑名(al):" />
+                              <TextField fx:id="IDTE_al" maxWidth="1.7976931348623157E308" prefHeight="30.0" HBox.hgrow="ALWAYS">
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label prefHeight="29.0" prefWidth="82.0" text="编辑者(by):" />
+                              <TextField fx:id="IDTE_by" maxWidth="1.7976931348623157E308" prefHeight="30.0" HBox.hgrow="ALWAYS">
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label prefHeight="29.0" prefWidth="158.0" text="偏移(offset,单位毫秒):" />
+                              <TextField fx:id="IDTE_offset" maxWidth="1.7976931348623157E308" prefHeight="30.0" HBox.hgrow="ALWAYS">
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                        </HBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="20.0" />
+                     </VBox.margin>
+                  </VBox>
+               </content>
+               <VBox.margin>
+                  <Insets bottom="10.0" top="10.0" />
+               </VBox.margin>
+            </TitledPane>
+            <Button fx:id="IDTE_okBtn" disable="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#IDTE_okBtnOnAction" text="确定编辑" VBox.vgrow="ALWAYS" />
+         </children>
+         <VBox.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </VBox.margin>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+</VBox>

@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.effect.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.*?>
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--suppress ALL -->
+
+<TabPane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="550.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="top.zcraft.lrctool.MainGUI">
+  <tabs>
+      <Tab fx:id="Menu_tab" onSelectionChanged="#Menu_selectionChanged" text="主页">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="Menu_title" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="LRC工具箱">
+                     <font>
+                        <Font name="Microsoft YaHei" size="31.0" />
+                     </font>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="Menu_info" maxWidth="1.7976931348623157E308" text="版本 : v1.1" textAlignment="RIGHT">
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Separator fx:id="Menu_separator" prefWidth="200.0">
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </VBox.margin>
+                  </Separator>
+                  <Label fx:id="Menu_content" text="欢迎。请使用顶部的标签选择欲使用的功能。" />
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+         </content>
+      </Tab>
+      <Tab fx:id="TLC_tab" onSelectionChanged="#TLC_selectionChanged" text="时间轴转移">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+               <children>
+                  <Label fx:id="TLC_title" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="时间轴转移">
+                     <font>
+                        <Font name="Microsoft YaHei" size="31.0" />
+                     </font>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="TLC_info" text="将一个歌词文件的时间轴转移到另一个歌词文件中。">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                     <padding>
+                        <Insets left="15.0" />
+                     </padding>
+                  </Label>
+                  <Separator fx:id="TLC_separator" prefWidth="200.0">
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </VBox.margin>
+                  </Separator>
+                  <VBox fx:id="TLC_content" prefHeight="200.0" prefWidth="100.0" spacing="10.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <HBox fx:id="LTT_inputFilePane1" maxWidth="1.7976931348623157E308">
+                           <children>
+                              <Label prefHeight="30.0" prefWidth="64.0" text="输入文件:" />
+                              <Button fx:id="TLC_selectInputFile" mnemonicParsing="false" onAction="#TLC_selectInputFileButtonClicked" text="选择...">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <TextField fx:id="TLC_inputPath" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="399.0">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                           <padding>
+                              <Insets left="10.0" />
+                           </padding>
+                        </HBox>
+                        <HBox fx:id="LTT_outputFilePane1" maxWidth="1.7976931348623157E308" prefHeight="33.0" prefWidth="590.0">
+                           <children>
+                              <Label prefHeight="30.0" prefWidth="64.0" text="输出文件:" />
+                              <Button fx:id="TLC_selectOutputFile" mnemonicParsing="false" onAction="#TLC_selectOutputFileButtonClicked" text="选择...">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <TextField fx:id="TLC_outputPath" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="401.0">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                           <padding>
+                              <Insets left="10.0" />
+                           </padding>
+                        </HBox>
+                        <VBox>
+                           <children>
+                              <TableView fx:id="TLC_editor" editable="true" prefHeight="200.0" prefWidth="200.0">
+                                <columns>
+                                  <TableColumn editable="false" prefWidth="103.0" resizable="false" sortable="false" text="时间轴" />
+                                  <TableColumn editable="false" prefWidth="210.0" resizable="false" sortable="false" text="原歌词" />
+                                    <TableColumn minWidth="0.0" prefWidth="266.0" resizable="false" sortable="false" text="目标歌词" />
+                                </columns>
+                              </TableView>
+                              <HBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="45.0" prefWidth="580.0">
+                                 <children>
+                                    <Button fx:id="TLC_insertAbove" mnemonicParsing="false" onAction="#TLC_insertAboveOnAction" text="在上方插入行">
+                                       <HBox.margin>
+                                          <Insets bottom="10.0" right="10.0" top="10.0" />
+                                       </HBox.margin>
+                                    </Button>
+                                    <Button fx:id="TLC_insertBelow" mnemonicParsing="false" onAction="#TLC_insertBelowOnAction" text="在下方插入行">
+                                       <HBox.margin>
+                                          <Insets bottom="10.0" right="10.0" top="10.0" />
+                                       </HBox.margin>
+                                    </Button>
+                                    <Separator orientation="VERTICAL" prefHeight="200.0" />
+                                    <Button fx:id="TLC_deleteCurrent" mnemonicParsing="false" onAction="#TLC_deleteCurrentOnAction" text="删除当前行">
+                                       <HBox.margin>
+                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                       </HBox.margin>
+                                    </Button>
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </VBox.margin>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <Button fx:id="TLC_outputBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#TLC_outputBtnOnAction" text="输出">
+                           <VBox.margin>
+                              <Insets bottom="10.0" left="10.0" right="10.0" />
+                           </VBox.margin>
+                        </Button>
+                     </children></VBox>
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+      <Tab fx:id="IDTE_tab" onSelectionChanged="#IDTE_selectionChanged" text="标识标签编辑">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="IDTE_title" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="标识标签编辑">
+                     <font>
+                        <Font name="Microsoft YaHei" size="31.0" />
+                     </font>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="IDTE_info" text="编辑歌词的标识标签。">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                     <padding>
+                        <Insets left="15.0" />
+                     </padding>
+                  </Label>
+                  <Separator fx:id="IDTE_separator" prefWidth="200.0">
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </VBox.margin>
+                  </Separator>
+                  <VBox fx:id="IDTE_content" prefHeight="390.0" prefWidth="560.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label prefHeight="29.0" prefWidth="64.0" text="歌词文件:" />
+                              <TextField fx:id="IDTE_pathTF" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="414.0">
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                              <Button fx:id="IDTE_browseBtn" mnemonicParsing="false" onAction="#IDTE_browseBtnOnAction" text="选择" />
+                           </children>
+                        </HBox>
+                        <TitledPane text="编辑" VBox.vgrow="ALWAYS">
+                           <content>
+                              <VBox fx:id="IDTE_detailPane" disable="true" prefHeight="167.0" prefWidth="558.0" spacing="5.0">
+                                 <children>
+                                    <HBox>
+                                       <children>
+                                          <Label prefHeight="29.0" prefWidth="82.0" text="歌手名(ar):" />
+                                          <TextField fx:id="IDTE_ar" maxWidth="1.7976931348623157E308" prefHeight="30.0" HBox.hgrow="ALWAYS">
+                                             <HBox.margin>
+                                                <Insets left="10.0" right="10.0" />
+                                             </HBox.margin>
+                                          </TextField>
+                                       </children>
+                                       <VBox.margin>
+                                          <Insets />
+                                       </VBox.margin>
+                                    </HBox>
+                                    <HBox>
+                                       <children>
+                                          <Label prefHeight="29.0" prefWidth="82.0" text="歌曲名(ti):" />
+                                          <TextField fx:id="IDTE_ti" maxWidth="1.7976931348623157E308" prefHeight="30.0" HBox.hgrow="ALWAYS">
+                                             <HBox.margin>
+                                                <Insets left="10.0" right="10.0" />
+                                             </HBox.margin>
+                                          </TextField>
+                                       </children>
+                                    </HBox>
+                                    <HBox>
+                                       <children>
+                                          <Label prefHeight="29.0" prefWidth="82.0" text="专辑名(al):" />
+                                          <TextField fx:id="IDTE_al" maxWidth="1.7976931348623157E308" prefHeight="30.0" HBox.hgrow="ALWAYS">
+                                             <HBox.margin>
+                                                <Insets left="10.0" right="10.0" />
+                                             </HBox.margin>
+                                          </TextField>
+                                       </children>
+                                    </HBox>
+                                    <HBox>
+                                       <children>
+                                          <Label prefHeight="29.0" prefWidth="82.0" text="编辑者(by):" />
+                                          <TextField fx:id="IDTE_by" maxWidth="1.7976931348623157E308" prefHeight="30.0" HBox.hgrow="ALWAYS">
+                                             <HBox.margin>
+                                                <Insets left="10.0" right="10.0" />
+                                             </HBox.margin>
+                                          </TextField>
+                                       </children>
+                                    </HBox>
+                                    <HBox>
+                                       <children>
+                                          <Label prefHeight="29.0" prefWidth="158.0" text="偏移(offset,单位毫秒):" />
+                                          <TextField fx:id="IDTE_offset" maxWidth="1.7976931348623157E308" prefHeight="30.0" HBox.hgrow="ALWAYS">
+                                             <HBox.margin>
+                                                <Insets left="10.0" right="10.0" />
+                                             </HBox.margin>
+                                          </TextField>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets top="20.0" />
+                                 </VBox.margin>
+                              </VBox>
+                           </content>
+                           <VBox.margin>
+                              <Insets bottom="10.0" top="10.0" />
+                           </VBox.margin>
+                        </TitledPane>
+                        <Button fx:id="IDTE_okBtn" disable="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#IDTE_okBtnOnAction" text="确定编辑" VBox.vgrow="ALWAYS" />
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </VBox.margin>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+         </content>
+      </Tab>
+      <Tab fx:id="LTT_tab" onSelectionChanged="#LTT_selectionChanged" text="LRC转换为TXT">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="LTT_title" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="LRC到TXT转换器">
+                     <font>
+                        <Font name="Microsoft YaHei" size="31.0" />
+                     </font>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="LTT_info" text="将 .lrc 文件转换为 .txt 文件。">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                     <padding>
+                        <Insets left="15.0" />
+                     </padding>
+                  </Label>
+                  <Separator fx:id="LTT_separator" prefWidth="200.0">
+                     <VBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                     </VBox.margin>
+                  </Separator>
+                  <VBox fx:id="LTT_content" prefHeight="200.0" prefWidth="100.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <HBox fx:id="LTT_inputFilePane" maxWidth="1.7976931348623157E308">
+                           <children>
+                              <Label prefHeight="30.0" prefWidth="64.0" text="输入文件:" />
+                              <Button fx:id="LTT_selectInputFile" mnemonicParsing="false" onAction="#LTT_selectInputFileButtonClicked" text="选择...">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <TextField fx:id="LTT_inputPath" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="399.0">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                           <padding>
+                              <Insets left="10.0" />
+                           </padding>
+                           <VBox.margin>
+                              <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox fx:id="LTT_outputFilePane" maxWidth="1.7976931348623157E308" prefHeight="33.0" prefWidth="590.0">
+                           <children>
+                              <Label prefHeight="30.0" prefWidth="64.0" text="输出文件:" />
+                              <Button fx:id="LTT_selectOutputFile" mnemonicParsing="false" onAction="#LTT_selectOutputFileButtonClicked" text="选择...">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <TextField fx:id="LTT_outputPath" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="401.0">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                           <padding>
+                              <Insets left="10.0" />
+                           </padding>
+                           <VBox.margin>
+                              <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <Button fx:id="LTT_startButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#LTT_startButtonClicked" text="生成">
+                           <VBox.margin>
+                              <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                           </VBox.margin>
+                        </Button>
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+         </content>
+      </Tab>
+    <Tab fx:id="WBW_tab" onSelectionChanged="#WBW_selectionChanged" text="逐词歌词生成">
+         <content>
+            <VBox prefHeight="489.0" prefWidth="600.0">
+               <children>
+                  <Label fx:id="WBW_title" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="逐词歌词生成">
+                     <font>
+                        <Font name="Microsoft YaHei" size="31.0" />
+                     </font>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="WBW_info" text="生成逐词歌词。（可以在下方查看例子）">
+                     <padding>
+                        <Insets left="15.0" />
+                     </padding>
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <Separator fx:id="WBW_separator" prefWidth="200.0">
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </VBox.margin></Separator>
+                  <VBox fx:id="WBW_content" prefHeight="200.0" prefWidth="100.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <HBox prefHeight="53.0" prefWidth="590.0">
+                           <children>
+                              <Label prefHeight="29.0" prefWidth="79.0" text="歌词左包裹:" />
+                              <TextField fx:id="WBW_leftCharTextField" prefHeight="17.0" prefWidth="101.0" text="&gt;">
+                                 <opaqueInsets>
+                                    <Insets />
+                                 </opaqueInsets>
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                              <Label prefHeight="34.0" prefWidth="109.0" text="歌词右包裹:">
+                                 <padding>
+                                    <Insets left="30.0" />
+                                 </padding>
+                              </Label>
+                              <TextField fx:id="WBW_rightCharTextField" prefHeight="30.0" prefWidth="107.0" text="&lt;">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                           <padding>
+                              <Insets left="10.0" top="10.0" />
+                           </padding>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label prefHeight="32.0" prefWidth="94.0" text="歌词最大长度:">
+                                 <VBox.margin>
+                                    <Insets left="10.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <TextField fx:id="WBW_maxLengthTextField" text="20">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                           <padding>
+                              <Insets left="10.0" />
+                           </padding>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox fx:id="WBW_inputFilePane" maxWidth="1.7976931348623157E308">
+                           <padding>
+                              <Insets left="10.0" />
+                           </padding>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                           <children>
+                              <Label prefHeight="30.0" prefWidth="64.0" text="输入文件:" />
+                              <Button fx:id="WBW_selectInputFile" mnemonicParsing="false" onAction="#WBW_selectInputFileButtonClicked" text="选择...">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <TextField fx:id="WBW_inputPath" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="413.0">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                        </HBox>
+                        <HBox fx:id="WBW_outputFilePane" maxWidth="1.7976931348623157E308" prefHeight="33.0" prefWidth="590.0">
+                           <children>
+                              <Label prefHeight="30.0" prefWidth="64.0" text="输出文件:" />
+                              <Button fx:id="WBW_selectOutputFile" mnemonicParsing="false" onAction="#WBW_selectOutputFileButtonClicked" text="选择...">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <TextField fx:id="WBW_outputPath" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="413.0">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </TextField>
+                           </children>
+                           <padding>
+                              <Insets left="10.0" />
+                           </padding>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <Button fx:id="WBW_generateButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#WBW_generateButtonClicked" text="生成">
+                           <VBox.margin>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                        <TitledPane animated="false" text="预览">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                           <content>
+                              <SplitPane dividerPositions="0.5" prefHeight="200.0" prefWidth="200.0">
+                                 <items>
+                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                       <children>
+                                          <Button fx:id="WBW_updatePreviewButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#WBW_updatePreviewButtonClicked" text="刷新预览" />
+                                          <Label text="输入:" />
+                                          <TextArea fx:id="WBW_previewInput" editable="false" prefHeight="200.0" prefWidth="200.0" text="A dream wanders within a dream" />
+                                       </children>
+                                       <opaqueInsets>
+                                          <Insets />
+                                       </opaqueInsets>
+                                       <padding>
+                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                       </padding>
+                                    </VBox>
+                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                       <children>
+                                          <Label text="输出:" />
+                                          <TextArea fx:id="WBW_previewOutput" editable="false" prefHeight="200.0" prefWidth="200.0" />
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                       </padding>
+                                    </VBox>
+                                 </items>
+                              </SplitPane>
+                           </content>
+                        </TitledPane>
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+         </content></Tab>
+    <Tab fx:id="About_tab" onSelectionChanged="#About_selectionChanged" text="关于">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+               <children>
+                  <Label fx:id="About_title" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="关于">
+                     <font>
+                        <Font name="Microsoft YaHei" size="31.0" />
+                     </font>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="About_info" text="关于此软件。">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                     <padding>
+                        <Insets left="15.0" />
+                     </padding>
+                  </Label>
+                  <Separator fx:id="About_separator" prefWidth="200.0" />
+                  <VBox fx:id="About_content" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label text="作者: Zxzxy" />
+                        <HBox prefHeight="22.0" prefWidth="580.0">
+                           <children>
+                              <Label text="软件版本:" />
+                              <Label fx:id="About_version" text="1.2">
+                                 <padding>
+                                    <Insets left="10.0" />
+                                 </padding>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <TitledPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" text="更新日志" VBox.vgrow="ALWAYS">
+                           <content>
+                              <TextArea fx:id="About_updateLog" editable="false" prefHeight="285.0" prefWidth="578.0" text="v1.2 2021-1-24&#10;-添加标识标签编辑&#10;&#10;v1.1 2021-1-21&#10;-添加了一些动画&#10;&#10;v1.0 2021-12-9&#10;-添加LRC转换为TXT&#10;-完善逐词歌词生成&#10;" />
+                           </content>
+                        </TitledPane>
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+         </content></Tab>
+  </tabs>
+</TabPane>

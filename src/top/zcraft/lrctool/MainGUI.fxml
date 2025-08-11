@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.effect.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.*?>
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--suppress ALL -->
+
+<TabPane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="550.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="top.zcraft.lrctool.MainGUI">
+  <tabs>
+      <Tab fx:id="Menu_tab" onSelectionChanged="#Menu_selectionChanged" text="主页">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="Menu_title" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="LRC工具箱">
+                     <font>
+                        <Font name="Microsoft YaHei" size="31.0" />
+                     </font>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="Menu_info" maxWidth="1.7976931348623157E308" text="版本 : v1.1" textAlignment="RIGHT">
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Separator fx:id="Menu_separator" prefWidth="200.0">
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </VBox.margin>
+                  </Separator>
+                  <Label fx:id="Menu_content" text="欢迎。请使用顶部的标签选择欲使用的功能。" />
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+         </content>
+      </Tab>
+    <Tab fx:id="About_tab" onSelectionChanged="#About_selectionChanged" text="关于">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+               <children>
+                  <Label fx:id="About_title" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="关于">
+                     <font>
+                        <Font name="Microsoft YaHei" size="31.0" />
+                     </font>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="About_info" text="关于此软件。">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                     <padding>
+                        <Insets left="15.0" />
+                     </padding>
+                  </Label>
+                  <Separator fx:id="About_separator" prefWidth="200.0" />
+                  <VBox fx:id="About_content" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label text="作者: Zxzxy" />
+                        <HBox prefHeight="22.0" prefWidth="580.0">
+                           <children>
+                              <Label text="软件版本:" />
+                              <Label fx:id="About_version" text="1.2">
+                                 <padding>
+                                    <Insets left="10.0" />
+                                 </padding>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <TitledPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" text="更新日志" VBox.vgrow="ALWAYS">
+                           <content>
+                              <TextArea fx:id="About_updateLog" editable="false" prefHeight="285.0" prefWidth="578.0" text="v1.2 2021-1-24&#10;-添加标识标签编辑&#10;&#10;v1.1 2021-1-21&#10;-添加了一些动画&#10;&#10;v1.0 2021-12-9&#10;-添加LRC转换为TXT&#10;-完善逐词歌词生成&#10;" />
+                           </content>
+                        </TitledPane>
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+         </content></Tab>
+  </tabs>
+</TabPane>

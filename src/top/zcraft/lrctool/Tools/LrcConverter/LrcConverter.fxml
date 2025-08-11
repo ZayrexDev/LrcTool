@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.effect.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.*?>
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--suppress ALL -->
+
+<VBox prefHeight="570.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="top.zcraft.lrctool.Tools.LrcConverter.LrcConverter">
+   <children>
+      <Label fx:id="LTT_title" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="LRC到TXT转换器">
+         <font>
+            <Font name="Microsoft YaHei" size="31.0" />
+         </font>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+      </Label>
+      <Label fx:id="LTT_info" text="将 .lrc 文件转换为 .txt 文件。">
+         <font>
+            <Font size="16.0" />
+         </font>
+         <padding>
+            <Insets left="15.0" />
+         </padding>
+      </Label>
+      <Separator fx:id="LTT_separator" prefWidth="200.0">
+         <VBox.margin>
+            <Insets bottom="10.0" top="10.0" />
+         </VBox.margin>
+      </Separator>
+      <VBox fx:id="LTT_content" prefHeight="453.0" prefWidth="565.0" VBox.vgrow="ALWAYS">
+         <children>
+            <HBox fx:id="LTT_inputFilePane" maxWidth="1.7976931348623157E308">
+               <children>
+                  <Label prefHeight="30.0" prefWidth="64.0" text="输入文件:" />
+                  <Button fx:id="LTT_selectInputFile" mnemonicParsing="false" onAction="#LTT_selectInputFileButtonClicked" text="选择...">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </Button>
+                  <TextField fx:id="LTT_inputPath" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="399.0">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox fx:id="LTT_outputFilePane" maxWidth="1.7976931348623157E308" prefHeight="33.0" prefWidth="590.0">
+               <children>
+                  <Label prefHeight="30.0" prefWidth="64.0" text="输出文件:" />
+                  <Button fx:id="LTT_selectOutputFile" mnemonicParsing="false" onAction="#LTT_selectOutputFileButtonClicked" text="选择...">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </Button>
+                  <TextField fx:id="LTT_outputPath" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="401.0">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+               </VBox.margin>
+            </HBox>
+            <Button fx:id="LTT_startButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#LTT_startButtonClicked" text="生成">
+               <VBox.margin>
+                  <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+</VBox>

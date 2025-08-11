@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.effect.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.*?>
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--suppress ALL -->
+
+<VBox prefHeight="604.0" prefWidth="720.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="top.zcraft.lrctool.Tools.TimeLineConverter.TimeLineConverter">
+   <children>
+      <Label fx:id="TLC_title" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="时间轴转移">
+         <font>
+            <Font name="Microsoft YaHei" size="31.0" />
+         </font>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+      </Label>
+      <Label fx:id="TLC_info" text="将一个歌词文件的时间轴转移到另一个歌词文件中。">
+         <font>
+            <Font size="16.0" />
+         </font>
+         <padding>
+            <Insets left="15.0" />
+         </padding>
+      </Label>
+      <Separator fx:id="TLC_separator" prefWidth="200.0">
+         <VBox.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </VBox.margin>
+      </Separator>
+      <VBox fx:id="TLC_content" prefHeight="200.0" prefWidth="100.0" spacing="10.0" VBox.vgrow="ALWAYS">
+         <children>
+            <HBox fx:id="LTT_inputFilePane1" maxWidth="1.7976931348623157E308">
+               <children>
+                  <Label prefHeight="30.0" prefWidth="64.0" text="输入文件:" />
+                  <Button fx:id="TLC_selectInputFile" mnemonicParsing="false" onAction="#TLC_selectInputFileButtonClicked" text="选择...">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </Button>
+                  <TextField fx:id="TLC_inputPath" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="399.0">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+            </HBox>
+            <HBox fx:id="LTT_outputFilePane1" maxWidth="1.7976931348623157E308" prefHeight="33.0" prefWidth="590.0">
+               <children>
+                  <Label prefHeight="30.0" prefWidth="64.0" text="输出文件:" />
+                  <Button fx:id="TLC_selectOutputFile" mnemonicParsing="false" onAction="#TLC_selectOutputFileButtonClicked" text="选择...">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </Button>
+                  <TextField fx:id="TLC_outputPath" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="401.0">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+            </HBox>
+            <VBox>
+               <children>
+                  <TableView fx:id="TLC_editor" disable="true" editable="true" prefHeight="200.0" prefWidth="200.0">
+                     <columns>
+                        <TableColumn editable="false" prefWidth="103.0" resizable="false" sortable="false" text="时间轴" />
+                        <TableColumn editable="false" prefWidth="210.0" resizable="false" sortable="false" text="原歌词" />
+                        <TableColumn minWidth="0.0" prefWidth="266.0" resizable="false" sortable="false" text="目标歌词" />
+                     </columns>
+                  </TableView>
+                  <HBox alignment="TOP_CENTER" disable="true" maxWidth="1.7976931348623157E308" prefHeight="45.0" prefWidth="580.0">
+                     <children>
+                        <Button fx:id="TLC_insertAbove" mnemonicParsing="false" onAction="#TLC_insertAboveOnAction" text="在上方插入行">
+                           <HBox.margin>
+                              <Insets bottom="10.0" right="10.0" top="10.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button fx:id="TLC_insertBelow" mnemonicParsing="false" onAction="#TLC_insertBelowOnAction" text="在下方插入行">
+                           <HBox.margin>
+                              <Insets bottom="10.0" right="10.0" top="10.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Separator orientation="VERTICAL" prefHeight="200.0" />
+                        <Button fx:id="TLC_deleteCurrent" mnemonicParsing="false" onAction="#TLC_deleteCurrentOnAction" text="删除当前行">
+                           <HBox.margin>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+            <Button fx:id="TLC_outputBtn" disable="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#TLC_outputBtnOnAction" text="输出">
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+</VBox>

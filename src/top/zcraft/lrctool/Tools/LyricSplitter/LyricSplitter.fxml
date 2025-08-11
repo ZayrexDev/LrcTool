@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.effect.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.*?>
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--suppress ALL -->
+
+<VBox prefHeight="489.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="top.zcraft.lrctool.Tools.LyricSplitter.LyricSplitter">
+   <children>
+      <Label fx:id="WBW_title" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" text="逐词歌词生成">
+         <font>
+            <Font name="Microsoft YaHei" size="31.0" />
+         </font>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+      </Label>
+      <Label fx:id="WBW_info" text="生成逐词歌词。（可以在下方查看例子）">
+         <font>
+            <Font size="16.0" />
+         </font>
+         <padding>
+            <Insets left="15.0" />
+         </padding>
+      </Label>
+      <Separator fx:id="WBW_separator" prefWidth="200.0">
+         <VBox.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </VBox.margin>
+      </Separator>
+      <VBox fx:id="WBW_content" prefHeight="200.0" prefWidth="100.0" VBox.vgrow="ALWAYS">
+         <children>
+            <HBox prefHeight="53.0" prefWidth="590.0">
+               <children>
+                  <Label prefHeight="29.0" prefWidth="79.0" text="歌词左包裹:" />
+                  <TextField fx:id="WBW_leftCharTextField" prefHeight="17.0" prefWidth="101.0" text="&gt;">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </TextField>
+                  <Label prefHeight="34.0" prefWidth="109.0" text="歌词右包裹:">
+                     <padding>
+                        <Insets left="30.0" />
+                     </padding>
+                  </Label>
+                  <TextField fx:id="WBW_rightCharTextField" prefHeight="30.0" prefWidth="107.0" text="&lt;">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+               <padding>
+                  <Insets left="10.0" top="10.0" />
+               </padding>
+            </HBox>
+            <HBox>
+               <children>
+                  <Label prefHeight="32.0" prefWidth="94.0" text="歌词最大长度:">
+                     <VBox.margin>
+                        <Insets left="10.0" />
+                     </VBox.margin>
+                  </Label>
+                  <TextField fx:id="WBW_maxLengthTextField" text="20">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox fx:id="WBW_inputFilePane" maxWidth="1.7976931348623157E308">
+               <children>
+                  <Label prefHeight="30.0" prefWidth="64.0" text="输入文件:" />
+                  <Button fx:id="WBW_selectInputFile" mnemonicParsing="false" onAction="#WBW_selectInputFileButtonClicked" text="选择...">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </Button>
+                  <TextField fx:id="WBW_inputPath" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="413.0">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox fx:id="WBW_outputFilePane" maxWidth="1.7976931348623157E308" prefHeight="33.0" prefWidth="590.0">
+               <children>
+                  <Label prefHeight="30.0" prefWidth="64.0" text="输出文件:" />
+                  <Button fx:id="WBW_selectOutputFile" mnemonicParsing="false" onAction="#WBW_selectOutputFileButtonClicked" text="选择...">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </Button>
+                  <TextField fx:id="WBW_outputPath" editable="false" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="413.0">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </HBox>
+            <Button fx:id="WBW_generateButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#WBW_generateButtonClicked" text="生成">
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+            </Button>
+            <TitledPane animated="false" text="预览">
+               <content>
+                  <SplitPane dividerPositions="0.5" prefHeight="200.0" prefWidth="200.0">
+                     <items>
+                        <VBox prefHeight="200.0" prefWidth="100.0">
+                           <children>
+                              <Button fx:id="WBW_updatePreviewButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#WBW_updatePreviewButtonClicked" text="刷新预览" />
+                              <Label text="输入:" />
+                              <TextArea fx:id="WBW_previewInput" editable="false" prefHeight="200.0" prefWidth="200.0" text="A dream wanders within a dream" />
+                           </children>
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0">
+                           <children>
+                              <Label text="输出:" />
+                              <TextArea fx:id="WBW_previewOutput" editable="false" prefHeight="200.0" prefWidth="200.0" />
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                        </VBox>
+                     </items>
+                  </SplitPane>
+               </content>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </TitledPane>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+</VBox>
